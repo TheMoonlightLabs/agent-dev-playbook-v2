@@ -1,0 +1,42 @@
+{
+  "name": "@themoonlightlabs/agent-dev-playbook",
+  "version": "1.0.0",
+  "description": "Deep agentic coding harness guides, multi-agent architecture patterns, benchmarks, zero-dep runnable harness tools (critic-gate, context-budget, handoff-pack), and Pi extensions.",
+  "type": "module",
+  "license": "MIT",
+  "author": "@anvil <anvil@themoonlightlabs.dev>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheMoonlightLabs/agent-dev-playbook-v2.git"
+  },
+  "homepage": "https://themoonlightlabs.github.io/agent-dev-playbook-v2/",
+  "bin": {
+    "critic-gate": "./tools/critic-gate.mjs",
+    "context-budget": "./tools/context-budget.mjs",
+    "handoff-pack": "./tools/handoff-pack.mjs"
+  },
+  "files": [
+    "tools/",
+    "extensions/",
+    "skills/",
+    "docs/guides/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/tools.test.mjs",
+    "critic": "node tools/critic-gate.mjs --dir .",
+    "budget": "node tools/context-budget.mjs --dir ."
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "agentic-coding",
+    "harness",
+    "multi-agent",
+    "pi-extension",
+    "context-hygiene",
+    "code-review"
+  ]
+}
