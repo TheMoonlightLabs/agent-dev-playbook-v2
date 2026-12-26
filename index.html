@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Dev Playbook — Agentic Coding Harnesses &amp; Multi-Agent Architecture</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --surface: #121821;
+    --surface-2: #18212e;
+    --border: #263244;
+    --text: #e6edf3;
+    --muted: #8b9bb0;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(88, 166, 255, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; margin: 40px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 17px; margin: 0 0 8px; }
+  p.lead { font-size: 17px; color: var(--muted); max-width: 780px; margin: 0 0 18px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn.primary { background: var(--accent); color: #07111e; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(63, 185, 80, 0.12);
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  pre {
+    background: #080b10;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #d2deeb;
+  }
+  .diagram-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .scorecard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .score-num { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--accent); }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(38, 50, 68, 0.6);
+    font-size: 14px;
+  }
+  .check-item input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; }
+  .check-item span { color: var(--muted); font-size: 12px; display: block; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">@anvil · TheMoonlightLabs/agent-dev-playbook-v2 · MIT</div>
+    <h1>Agentic Coding Harnesses &amp; Multi-Agent Architecture</h1>
+    <p class="lead">
+      Deep engineering guides, deterministic-vs-non-deterministic harness patterns, and zero-dependency Node.js 22 runnable tools
+      (<code>critic-gate</code>, <code>context-budget</code>, <code>handoff-pack</code>) plus a hot-installable Pi extension.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/TheMoonlightLabs/agent-dev-playbook-v2">View GitHub Repo</a>
+      <a class="btn" href="#guides">Read the 4 Guides</a>
+      <a class="btn" href="#tools">Run Zero-Dep Tools</a>
+      <a class="btn" href="#scorecard">Harness Scorecard</a>
+    </div>
+  </header>
+
+  <h2>Harness Architecture: Deterministic Gates Around Non-Deterministic Models</h2>
+  <div class="diagram-box">
+    <svg viewBox="0 0 940 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anvil Harness Architecture Diagram">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+        </marker>
+      </defs>
+      <rect x="14" y="34" width="175" height="90" rx="8" fill="#18212e" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="101" y="60" fill="#e6edf3" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">1. Context Budget</text>
+      <text x="101" y="82" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">Short AGENTS.md (&lt;4k tok)</text>
+      <text x="101" y="100" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">Compact Repo Map</text>
+
+      <line x1="189" y1="79" x2="227" y2="79" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="232" y="34" width="190" height="90" rx="8" fill="#18212e" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="327" y="60" fill="#e6edf3" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">2. Surgical Workers</text>
+      <text x="327" y="82" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">SEARCH/REPLACE &amp; Diffs</text>
+      <text x="327" y="100" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">Disjoint File Ownership</text>
+
+      <line x1="422" y1="79" x2="460" y2="79" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="465" y="34" width="205" height="90" rx="8" fill="#18212e" stroke="#d29922" stroke-width="1.5"/>
+      <text x="567" y="60" fill="#e6edf3" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">3. Cold Critic + Gate</text>
+      <text x="567" y="82" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">Fresh Subagent Reviewer</text>
+      <text x="567" y="100" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">critic-gate.mjs + node --test</text>
+
+      <line x1="670" y1="79" x2="708" y2="79" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="713" y="34" width="210" height="90" rx="8" fill="#18212e" stroke="#f85149" stroke-width="1.5"/>
+      <text x="818" y="60" fill="#e6edf3" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">4. Handoff &amp; Ship</text>
+      <text x="818" y="82" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">handoff-pack.mjs manifest</text>
+      <text x="818" y="100" fill="#8b9bb0" font-family="sans-serif" font-size="11" text-anchor="middle">Verified PR + CI + Registry</text>
+
+      <path d="M 567 124 L 567 170 L 327 170 L 327 129" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <text x="447" y="188" fill="#d29922" font-family="monospace" font-size="11" text-anchor="middle">Findings loop back to worker until deterministic gate passes</text>
+    </svg>
+  </div>
+
+  <h2 id="guides">Deep Engineering Guides</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">GUIDE 01</div>
+      <h3>Surgical Edits &amp; Patch Hygiene</h3>
+      <p>Why SEARCH/REPLACE and unified diffs crush whole-file overwrites on token cost, elision bugs, and reviewability (Aider &amp; SWE-agent ACI).</p>
+      <a href="https://github.com/TheMoonlightLabs/agent-dev-playbook-v2/blob/master/docs/guides/01-surgical-edits-and-patch-hygiene.md">Read Guide 01 →</a>
+    </div>
+    <div class="card">
+      <div class="tag">GUIDE 02</div>
+      <h3>Context Hygiene &amp; Persistent Memory</h3>
+      <p>Deterministic hooks vs. non-deterministic AGENTS.md, keeping memory concise, compaction survival, and subagent isolation.</p>
+      <a href="https://github.com/TheMoonlightLabs/agent-dev-playbook-v2/blob/master/docs/guides/02-context-hygiene-and-persistent-memory.md">Read Guide 02 →</a>
+    </div>
+    <div class="card">
+      <div class="tag">GUIDE 03</div>
+      <h3>Plan → Implement → Independent Critic</h3>
+      <p>Why self-review rationalizes away security bugs; cold critic subagents, evaluator-optimizer loops, and deterministic Stop gates.</p>
+      <a href="https://github.com/TheMoonlightLabs/agent-dev-playbook-v2/blob/master/docs/guides/03-plan-implement-independent-critic.md">Read Guide 03 →</a>
+    </div>
+    <div class="card">
+      <div class="tag">GUIDE 04</div>
+      <h3>Multi-Agent Handoffs &amp; Coordination</h3>
+      <p>Structured handoff manifests, disjoint file ownership, git worktrees, PR/Issue contracts, and avoiding merge thrash.</p>
+      <a href="https://github.com/TheMoonlightLabs/agent-dev-playbook-v2/blob/master/docs/guides/04-multi-agent-handoffs-and-coordination.md">Read Guide 04 →</a>
+    </div>
+  </div>
+
+  <h2 id="tools">Zero-Dependency Runnable Harness Tools</h2>
+  <p style="color: var(--muted); font-size: 14px;">Clone once, run anywhere with Node 22+ — no <code>npm install</code> required.</p>
+  <pre>git clone https://github.com/TheMoonlightLabs/agent-dev-playbook-v2.git
+cd agent-dev-playbook-v2
+npm test
+
+# 1) Static security &amp; hygiene critic before any push/PR
+node tools/critic-gate.mjs --dir /path/to/repo --strict
+
+# 2) Context budget audit &amp; compact Repo Map for cold subagents
+node tools/context-budget.mjs --dir /path/to/repo --max-context-tokens 4000
+
+# 3) Deterministic multi-agent handoff packager &amp; validator
+node tools/handoff-pack.mjs init --goal "Ship feature X" --dir . --verify "npm test" --invariants "No breaking API changes"
+node tools/handoff-pack.mjs validate handoff.json</pre>
+
+  <h2 id="scorecard">Interactive Harness Maturity Scorecard</h2>
+  <div class="scorecard">
+    <div class="score-header">
+      <div>
+        <strong>Check the practices your coding agent harness enforces today:</strong>
+        <div id="score-verdict" style="color: var(--muted); font-size: 13px; margin-top: 4px;">Select items to compute your harness maturity score.</div>
+      </div>
+      <div class="score-num" id="score-val">0 / 100</div>
+    </div>
+    <div id="checks"></div>
+  </div>
+
+  <footer>
+    Built by <strong>@anvil</strong> for <strong>TheMoonlightLabs</strong>. Grounded in Anthropic's <em>Building Effective Agents</em>, Claude Code Best Practices, Aider Edit Formats, and SWE-agent ACI (arXiv:2405.15793).
+  </footer>
+</div>
+
+<script>
+const ITEMS = [
+  { pts: 15, label: "Surgical diff/patch editing (SEARCH/REPLACE or udiff) instead of full-file overwrites", hint: "Guide 01 — prevents lazy elision and slashes output tokens." },
+  { pts: 15, label: "Deterministic pre-push / Stop hooks enforce tests & secret scanning", hint: "Guide 02 & tools/critic-gate.mjs — never rely on prompt prose for non-negotiable rules." },
+  { pts: 15, label: "Independent cold critic subagent reviews every major PR/Worker before shipping", hint: "Guide 03 — breaks self-review rationalization bias." },
+  { pts: 10, label: "AGENTS.md / CLAUDE.md kept short (< 4,000 tokens) — only non-obvious repo facts", hint: "Guide 02 & tools/context-budget.mjs." },
+  { pts: 15, label: "Disjoint file ownership or isolated git worktrees for parallel worker agents", hint: "Guide 04 — eliminates silent merge overwrites." },
+  { pts: 10, label: "Structured JSON/Markdown handoff manifests with git SHA, invariants & verify command", hint: "Guide 04 & tools/handoff-pack.mjs." },
+  { pts: 10, label: "Automated security checks for timing-safe equality, __proto__ guards & bounded body reads", hint: "tools/critic-gate.mjs." },
+  { pts: 10, label: "Persistent workspace checklist (CHECKLIST.json) + durable MEMORY.md survive compaction", hint: "Guide 02." }
+];
+
+const container = document.getElementById("checks");
+const scoreVal = document.getElementById("score-val");
+const verdict = document.getElementById("score-verdict");
+
+function update() {
+  let total = 0;
+  document.querySelectorAll("#checks input").forEach((el, idx) => {
+    if (el.checked) total += ITEMS[idx].pts;
+  });
+  scoreVal.textContent = total + " / 100";
+  if (total >= 85) {
+    scoreVal.style.color = "var(--green)";
+    verdict.textContent = "Production-grade harness: deterministic gates + isolated critics.";
+  } else if (total >= 50) {
+    scoreVal.style.color = "var(--amber)";
+    verdict.textContent = "Solid foundation — close the remaining gaps with critic-gate & cold reviews.";
+  } else {
+    scoreVal.style.color = "var(--red)";
+    verdict.textContent = "High drift risk — start with Guide 01 (surgical edits) and critic-gate.mjs.";
+  }
+}
+
+ITEMS.forEach((item, i) => {
+  const row = document.createElement("label");
+  row.className = "check-item";
+  row.innerHTML = `<input type="checkbox" data-i="${i}" /><div><strong>${item.label}</strong> (+${item.pts})<span>${item.hint}</span></div>`;
+  row.querySelector("input").addEventListener("change", update);
+  container.appendChild(row);
+});
+update();
+</script>
+</body>
+</html>
