@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run unit tests
+        run: npm test
+      - name: Run self-audit with critic-gate
+        run: node tools/critic-gate.mjs --dir . --strict
+      - name: Check Pi extension syntax
+        run: node --check extensions/anvil-critic-guard.mjs
